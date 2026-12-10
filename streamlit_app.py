@@ -26,16 +26,18 @@ INTRO = (
     "benchtruthai audited the published answer keys of three "
     "optimization modeling benchmarks and found wrong keys in "
     "each one. This page runs the audit on the package's own "
-    "bundled data. Pick a family and see the score swing: the "
-    "audited optima score low against the shipped keys and "
-    "perfectly against the audited keys, because the shipped "
-    "keys are the ones that are wrong."
+    "bundled data. Pick a benchmark family and see the score "
+    "swing. The audited optima score low against the shipped "
+    "keys. They score 100% against the audited keys by "
+    "construction, because they are the audited answers. The "
+    "gap is the point: the shipped keys are the ones that are "
+    "wrong."
 )
 
 NOTE = (
     "A wrong key means the benchmark's own published reference "
     "answer is materially wrong under the audit's reading of "
-    "the problem text. So a model scored against that key can "
+    "the problem text. A model scored against that key can "
     "be marked wrong for giving the right answer. The table "
     "shows only the instances the audit found wrong. The full "
     "release carries 109 instances."
@@ -43,8 +45,8 @@ NOTE = (
 
 FOOTER = (
     "benchtruthai 0.1.3. Code: "
-    "https://github.com/pchi1606/benchtruthai . "
-    "Install: https://pypi.org/project/benchtruthai/ "
+    "https://github.com/pchi1606/benchtruthai. "
+    "Install: https://pypi.org/project/benchtruthai/. "
     "Also live on Hugging Face Spaces: "
     "https://huggingface.co/spaces/prabhuranga/benchtruthai"
 )
@@ -64,7 +66,8 @@ def main():
     total, wrong = headline_counts()
     st.write(
         f"The bundled release carries {total} instances. "
-        f"The audit found {wrong} shipped answers wrong."
+        f"The audit found {wrong} shipped answers wrong: "
+        "NL4Opt 11 of 40, MAMO 16 of 35, IndustryOR 7 of 34."
     )
     family_label = st.selectbox("Benchmark family", list(FAMILIES))
     summary, rows = family_demo(FAMILIES[family_label])
