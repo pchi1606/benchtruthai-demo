@@ -1,0 +1,2 @@
+streamlit
+benchtruthai==0.1.3
