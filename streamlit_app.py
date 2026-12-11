@@ -44,7 +44,7 @@ NOTE = (
 )
 
 FOOTER = (
-    benchtruthai 0.1.4. Code: "
+    "benchtruthai 0.1.4. Code: "
     "https://github.com/pchi1606/benchtruthai. "
     "Install: https://pypi.org/project/benchtruthai/. "
     "Also live on Hugging Face Spaces: "
