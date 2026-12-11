@@ -8,7 +8,7 @@ shipped answer the audit found materially wrong, with the
 shipped optimum, the audited optimum, and the audit trail.
 
 The score and the table come from the shipped benchtruthai
-0.1.3 package, run live. Test split optima are withheld in
+0.1.4 package, run live. Test split optima are withheld in
 the shipped data, so the demo uses the dev split only.
 
 Privacy design: the page reads only data that already ships
@@ -44,11 +44,23 @@ NOTE = (
 )
 
 FOOTER = (
-    "benchtruthai 0.1.3. Code: "
+    benchtruthai 0.1.4. Code: "
     "https://github.com/pchi1606/benchtruthai. "
     "Install: https://pypi.org/project/benchtruthai/. "
     "Also live on Hugging Face Spaces: "
     "https://huggingface.co/spaces/prabhuranga/benchtruthai"
+)
+
+MAINTAINER_NOTE = (
+    "Dec 2026 maintainer responses. The IndustryOR team rebuilt "
+    "the flagged instances and confirmed the corrected values. "
+    "The flag on industryor-15 is withdrawn, and the fractional "
+    "headcount note on industryor-3 is recorded. The MAMO team "
+    "published errata and confirmed the Diet family design: the "
+    "whole unit restriction was left implicit in the text, so "
+    "those shipped answers are the intended optima and are not "
+    "counted as wrong. The dated maintainer response record "
+    "ships inside the benchtruthai 0.1.4 package."
 )
 
 FAMILIES = {
@@ -67,7 +79,7 @@ def main():
     st.write(
         f"The bundled release carries {total} instances. "
         f"The audit found {wrong} shipped answers wrong: "
-        "NL4Opt 11 of 40, MAMO 16 of 35, IndustryOR 7 of 34."
+        "NL4Opt 11 of 40, MAMO 1 of 35, IndustryOR 6 of 34."
     )
     family_label = st.selectbox("Benchmark family", list(FAMILIES))
     summary, rows = family_demo(FAMILIES[family_label])
@@ -78,6 +90,7 @@ def main():
     )
     st.dataframe(rows, width="stretch")
     st.write(NOTE)
+    st.write(MAINTAINER_NOTE)
     st.write(FOOTER)
 
 

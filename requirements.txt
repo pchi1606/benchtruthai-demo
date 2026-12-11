@@ -1,2 +1,2 @@
 streamlit
-benchtruthai==0.1.3
+benchtruthai==0.1.4
