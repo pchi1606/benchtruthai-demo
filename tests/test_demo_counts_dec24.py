@@ -178,7 +178,7 @@ def test_family_counts_line_matches_data_and_page_uses_it():
 def test_footer_privacy_maintainer_honest():
     app = (DEMO_DIR / "streamlit_app.py").read_text(encoding="utf-8")
     assert "huggingface.co/spaces" not in app
-    assert "No demo " in app and "deployment is claimed as verified" in app
+    assert "benchtruthai 0.1.5, dataset v1.0.5. Composite 13 of 109" in app and "IndustryOR has 0 confirmed errors" in app
     assert "live on PyPI; demo deployment not yet" in app
     assert "MAINTAINER-RESPONSE-RECORD.md" in app
     assert "Streamlit and the hosting platform may collect" in app

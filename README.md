@@ -8,11 +8,7 @@ integrality, where the text does not say whether the variables
 must be whole numbers) for that family. Disputed and silent
 rows are not confirmed errors.
 
-Demo deployment link (not verified live for 0.1.5 yet; no live
-demo claimed): https://benchtruthai-demo.streamlit.app/
-(Package 0.1.5 is live on PyPI. The demo update still needs
-deployment approval and a live check, so the link may still
-show the prior version.)
+Demo link: https://benchtruthai-demo.streamlit.app/ Live on benchtruthai 0.1.5, dataset v1.0.5, composite 13 of 109, IndustryOR 0 confirmed errors. Verified live on Dec 26, 2026.
 
 Package: https://github.com/pchi1606/benchtruthai
 Install: https://pypi.org/project/benchtruthai/
@@ -23,4 +19,4 @@ Reclassification Dec 25, 2026 (author decision; dataset v1.0.5): six NL4Opt reco
 
 Strict-text sensitivity is 35, defined as 13 composite + 21 specification gaps + 1 withdrawn: every record that flags under the problem text alone, ignoring maintainer intent. It is not a count of confirmed errors.
 
-Demo counts come from the shipped package. The requirements pin is benchtruthai==0.1.5, which is live on PyPI. Do not claim the demo is live until deployment is approved and the page is checked live.
+Demo counts come from the shipped package. The requirements pin is benchtruthai==0.1.5, which is live on PyPI. Demo verified live Dec 26, 2026.

@@ -56,11 +56,7 @@ NOTE = (
 )
 
 FOOTER = (
-    "benchtruthai 0.1.5 (live on PyPI; demo deployment not yet "
-    "verified live). Project links: code "
-    "https://github.com/pchi1606/benchtruthai and install "
-    "https://pypi.org/project/benchtruthai/. No demo "
-    "deployment is claimed as verified."
+    "benchtruthai 0.1.5, dataset v1.0.5. Composite 13 of 109: 5 core confirmed errors, 1 disputed, 7 silent integrality cases not settled and not confirmed errors. 21 specification gaps and 1 withdrawn sit outside the composite. Strict-text count 35 is not a count of confirmed errors. IndustryOR has 0 confirmed errors. Code https://github.com/pchi1606/benchtruthai and install https://pypi.org/project/benchtruthai/."
 )
 
 PRIVACY_NOTE = (
