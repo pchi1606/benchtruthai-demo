@@ -1,5 +1,5 @@
-# Do not deploy until PyPI benchtruthai 0.1.5 is live and verified;
-# this pin does not resolve before then.
+# benchtruthai 0.1.5 is live on PyPI, so this pin resolves.
+# Do not claim the demo is live until deployment is checked live.
 # width="stretch" in st.dataframe needs Streamlit 1.49 or later.
 streamlit>=1.49,<2
 benchtruthai==0.1.5

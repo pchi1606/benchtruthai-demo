@@ -56,10 +56,8 @@ NOTE = (
 )
 
 FOOTER = (
-    "benchtruthai 0.1.5 (local build; release and deployment not "
-    "yet verified live). Project links, which may still show the "
-    "prior version until the 0.1.5 release and demo deployment "
-    "are done and verified: code "
+    "benchtruthai 0.1.5 (live on PyPI; demo deployment not yet "
+    "verified live). Project links: code "
     "https://github.com/pchi1606/benchtruthai and install "
     "https://pypi.org/project/benchtruthai/. No demo "
     "deployment is claimed as verified."

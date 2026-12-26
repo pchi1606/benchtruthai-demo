@@ -179,7 +179,7 @@ def test_footer_privacy_maintainer_honest():
     app = (DEMO_DIR / "streamlit_app.py").read_text(encoding="utf-8")
     assert "huggingface.co/spaces" not in app
     assert "No demo " in app and "deployment is claimed as verified" in app
-    assert "may still show the" in app
+    assert "live on PyPI; demo deployment not yet" in app
     assert "MAINTAINER-RESPONSE-RECORD.md" in app
     assert "Streamlit and the hosting platform may collect" in app
     assert "does not claim they collect nothing" in app
