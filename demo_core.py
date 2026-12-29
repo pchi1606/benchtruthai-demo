@@ -80,20 +80,57 @@ def headline_counts():
 FAMILY_LABELS = (("nl4opt", "NL4Opt"), ("mamo", "MAMO"), ("industryor", "IndustryOR"))
 
 
-def family_counts_line():
-    """Family composite counts derived from the bundled records.
+def _stratum_count(rows, stratum):
+    """Count rows in one audit stratum."""
+    return sum(1 for r in rows if r.audit_stratum == stratum)
 
-    The page renders this string instead of hard-coding counts, so
+
+def family_counts_line():
+    """Family counts derived from the bundled records, by stratum.
+
+    The page renders this string instead of fixing counts in code, so
     the displayed family line cannot drift from the shipped data.
+    Every count comes from audit_stratum, never from verdict: a
+    specification gap is not a confirmed error, and the disputed
+    and silent integrality rows are not confirmed errors either.
+    On benchtruthai 0.1.5 (dataset v1.0.5) this reads: NL4Opt 11
+    of 40 composite (4 core, 7 silent integrality); MAMO 1 of 35
+    composite (1 core); IndustryOR 1 of 34 composite (1 disputed,
+    0 confirmed errors, 6 specification gaps, 1 withdrawn, 26
+    held up). Composite 13 of 109 (5 core, 1 disputed, 7 silent
+    integrality), with 21 specification gaps and 1 withdrawn
+    outside it; strict-text count 35, not confirmed errors.
     """
     records = load_records()
     parts = []
     for family, label in FAMILY_LABELS:
         rows = [r for r in records if r.family == family]
         composite = sum(1 for r in rows if r.audit_stratum in COMPOSITE_STRATA)
-        confirmed = sum(1 for r in rows if r.verdict == "material_error")
+        core = _stratum_count(rows, "core")
         parts.append(
-            f"{label} {composite} of {len(rows)} composite, "
-            f"{confirmed} confirmed errors"
+            f"{label} {composite} of {len(rows)} composite "
+            f"({core} core confirmed error{'s' if core != 1 else ''}, "
+            f"{_stratum_count(rows, 'disputed_reading')} disputed, "
+            f"{_stratum_count(rows, 'silent_integrality_unresolved')} "
+            "silent integrality; "
+            f"{_stratum_count(rows, 'specification_gap_confirmed')} "
+            "specification gaps, "
+            f"{_stratum_count(rows, 'withdrawn')} withdrawn, "
+            f"{_stratum_count(rows, 'held_up')} held up)"
         )
-    return "Family composite counts: " + "; ".join(parts) + "."
+    composite = sum(1 for r in records if r.audit_stratum in COMPOSITE_STRATA)
+    gaps = _stratum_count(records, "specification_gap_confirmed")
+    withdrawn = _stratum_count(records, "withdrawn")
+    return (
+        "Family composite counts: "
+        + "; ".join(parts)
+        + f". Composite {composite} of {len(records)} "
+        f"({_stratum_count(records, 'core')} core confirmed errors, "
+        f"{_stratum_count(records, 'disputed_reading')} disputed, "
+        f"{_stratum_count(records, 'silent_integrality_unresolved')} "
+        "silent integrality), with "
+        f"{gaps} specification gaps and {withdrawn} withdrawn "
+        "outside the composite; strict-text count "
+        f"{composite + gaps + withdrawn} is not a count of "
+        "confirmed errors."
+    )
