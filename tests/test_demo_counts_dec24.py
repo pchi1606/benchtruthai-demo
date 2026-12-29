@@ -15,6 +15,7 @@ from benchtruthai import load_records
 
 from demo_core import (
     COMPOSITE_STRATA,
+    _stratum_count,
     composite_outside_dev,
     family_counts_line,
     family_demo,
@@ -64,7 +65,7 @@ def test_family_breakdown():
 
 
 def test_dev_split_rows_per_family():
-    # Exact dev-split composite rows, so an empty or shifted table
+    # Exact dev split composite rows, so an empty or shifted table
     # cannot pass vacuously.
     expected = {
         "nl4opt": [
@@ -111,21 +112,22 @@ def test_industryor_empty_dev_table_explained_from_data():
     assert sorted(composite_outside_dev("industryor")) == [
         ("industryor-23", "disputed_reading")
     ]
-    # The empty-table explanation is built from that data for any
-    # family; the page text must not hard-code one family.
+    # The empty table explanation is built from that data for any
+    # family; the page text must not name one family in code.
     app = (DEMO_DIR / "streamlit_app.py").read_text(encoding="utf-8")
     assert "composite_outside_dev(FAMILIES[family_label])" in app
     assert "For IndustryOR the single disputed instance" not in app
 
 
 def test_no_superseded_current_claims_in_demo():
-    # Case-insensitive substring scan over the demo files and the
+    # Case insensitive substring scan over the demo files and the
     # package modules a reader sees first (verify, cli, package
     # docstring). Historical labelled mentions in the long
     # READMEs and changelog are out of scope here; they carry
     # dated superseded labels and are checked by seat review.
     stale_claims = (
         "6 of 34", "6/34", "18 of 109", "18/109",
+        "35 of 109", "35/109",
         "34 of 109", "34/109", "43 of 127", "43/127",
         "42 of 127", "42/127", "materially wrong",
         "corrected answers", "material errors",
@@ -136,9 +138,10 @@ def test_no_superseded_current_claims_in_demo():
     paths = [DEMO_DIR / name for name in
              ("streamlit_app.py", "README.md", "demo_core.py",
               "requirements.txt")]
-    pkg = DEMO_DIR.parent / "live" / "src" / "benchtruthai"
-    # Fail, never silently skip: without the package tree this
-    # scan would not cover verify/cli/__init__ at all.
+    import benchtruthai
+    pkg = pathlib.Path(benchtruthai.__file__).resolve().parent
+    # Fail, never silently skip: without the installed package
+    # this scan would not cover verify/cli/__init__ at all.
     assert pkg.is_dir(), f"package tree missing, stale scan incomplete: {pkg}"
     paths += [pkg / name for name in
               ("verify.py", "cli.py", "__init__.py")]
@@ -159,17 +162,41 @@ def test_silent_defined_and_streamlit_pinned_for_width():
     assert "benchtruthai==0.1.5" in req
 
 
+EXPECTED_FAMILY_LINE = (
+    "Family composite counts: NL4Opt 11 of 40 composite "
+    "(4 core confirmed errors, 0 disputed, 7 silent integrality; "
+    "0 specification gaps, 0 withdrawn, 29 held up); "
+    "MAMO 1 of 35 composite (1 core confirmed error, 0 disputed, "
+    "0 silent integrality; 15 specification gaps, 0 withdrawn, "
+    "19 held up); IndustryOR 1 of 34 composite "
+    "(0 core confirmed errors, 1 disputed, 0 silent integrality; "
+    "6 specification gaps, 1 withdrawn, 26 held up). "
+    "Composite 13 of 109 (5 core confirmed errors, 1 disputed, "
+    "7 silent integrality), with 21 specification gaps and "
+    "1 withdrawn outside the composite; strict-text count 35 "
+    "is not a count of confirmed errors."
+)
+
+
 def test_family_counts_line_matches_data_and_page_uses_it():
+    # Exact string, derived by stratum in demo_core. MAMO is 1 of
+    # 35 composite with 1 core confirmed error, never 2; the 15
+    # MAMO specification gaps are not confirmed errors.
+    assert family_counts_line() == EXPECTED_FAMILY_LINE
+    assert "MAMO 2" not in family_counts_line()
     records = load_records()
-    parts = []
-    for family, label in (("nl4opt", "NL4Opt"), ("mamo", "MAMO"),
-                          ("industryor", "IndustryOR")):
+    for family in ("nl4opt", "mamo", "industryor"):
         rows = [r for r in records if r.family == family]
-        composite = sum(1 for r in rows if r.audit_stratum in COMPOSITE_STRATA)
-        confirmed = sum(1 for r in rows if r.verdict == "material_error")
-        parts.append(f"{label} {composite} of {len(rows)} composite, "
-                     f"{confirmed} confirmed errors")
-    assert family_counts_line() == "Family composite counts: " + "; ".join(parts) + "."
+        assert sum(_stratum_count(rows, s) for s in (
+            "core", "disputed_reading",
+            "silent_integrality_unresolved",
+            "specification_gap_confirmed", "withdrawn",
+            "held_up")) == len(rows), family
+    readme = (DEMO_DIR / "README.md").read_text(encoding="utf-8")
+    assert "MAMO 2 " not in readme
+    assert "NL4Opt 11 of 40 composite (4 core confirmed errors" in readme
+    assert "MAMO 1 of 35 composite (1 core confirmed error" in readme
+    assert "IndustryOR 1 of 34 composite, disputed only" in readme
     app = (DEMO_DIR / "streamlit_app.py").read_text(encoding="utf-8")
     assert "family_counts_line()" in app
     assert "NL4Opt 11 of 40" not in app
@@ -179,7 +206,8 @@ def test_footer_privacy_maintainer_honest():
     app = (DEMO_DIR / "streamlit_app.py").read_text(encoding="utf-8")
     assert "huggingface.co/spaces" not in app
     assert "benchtruthai 0.1.5, dataset v1.0.5. Composite 13 of 109" in app and "IndustryOR has 0 confirmed errors" in app
-    assert "live on PyPI; demo deployment not yet" in app
+    assert "Strict-text count 35 is not a count of confirmed errors" in app
+    assert "21 specification gaps and 1 withdrawn" in app
     assert "MAINTAINER-RESPONSE-RECORD.md" in app
     assert "Streamlit and the hosting platform may collect" in app
     assert "does not claim they collect nothing" in app
